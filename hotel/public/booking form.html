@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Room Booking</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        header, footer {
+            background-color: #343a40;
+            color: #fff;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            background-color: #f7f7f7;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        .progress-indicator {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-dark text-white text-center py-3">
+        <h1>Welcome to Gourmet Delight</h1>
+    </header>
+    <main class="container mt-4">
+        <section class="text-center mb-4">
+            <h2>Book a Room</h2>
+            <div class="form-container">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="checkIn">Check-in Date</label>
+                        <input type="date" class="form-control" id="checkIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkOut">Check-out Date</label>
+                        <input type="date" class="form-control" id="checkOut" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomType">Room Type</label>
+                        <select class="form-control" id="roomType" required>
+                            <option value="">Select a room type</option>
+                            <option value="single">Single Room</option>
+                            <option value="double">Double Room</option>
+                            <option value="suite">Suite</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Number of Guests</label>
+                        <input type="number" class="form-control" id="guests" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" class="form-control" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Check Availability</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer class="text-center py-3 bg-dark text-white">
+        <p>&copy; 2024 Gourmet Delight. All rights reserved.</p>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookingForm = document.getElementById('bookingForm');
+
+            bookingForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                // Get form values
+                const checkInDate = document.getElementById('checkIn').value;
+                const checkOutDate = document.getElementById('checkOut').value;
+                const roomType = document.getElementById('roomType').value;
+                const guests = document.getElementById('guests').value;
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+
+                // Basic validation
+                if (!checkInDate || !checkOutDate || !roomType || !guests || !name || !email) {
+                    alert('Please fill in all fields.');
+                    return;
+                }
+
+                // Check availability (Placeholder function)
+                const isAvailable = checkRoomAvailability(checkInDate, checkOutDate, roomType);
+                if (!isAvailable) {
+                    alert('The selected room is not available. Please try different dates or room type.');
+                    return;
+                }
+
+                // Generate room and floor number
+                const roomNumber = generateRoomNumber(roomType);
+                const floorNumber = Math.floor(Math.random() * 10) + 1; // Example: Generate a random floor number between 1 and 10
+
+                // Send confirmation email (Placeholder function)
+                sendConfirmationEmail(name, email, roomNumber, floorNumber, checkInDate, checkOutDate);
+
+                alert('Your room has been successfully booked. A confirmation email has been sent to you.');
+            });
+
+            function checkRoomAvailability(checkInDate, checkOutDate, roomType) {
+                // Placeholder logic for checking room availability
+                // In real implementation, this would involve an API call to check availability in the database
+                return true; // Assume the room is available for this example
+            }
+
+            function generateRoomNumber(roomType) {
+                const roomTypePrefix = {
+                    'single': 'S',
+                    'double': 'D',
+                    'suite': 'SU'
+                };
+                const randomNumber = Math.floor(Math.random() * 100) + 1;
+                return `${roomTypePrefix[roomType]}-${randomNumber}`; // Example: SU-23 for Suite, room number 23
+            }
+
+            function sendConfirmationEmail(name, email, roomNumber, floorNumber, checkInDate, checkOutDate) {
+                // Placeholder logic for sending email
+                // In real implementation, this would involve an API call to a backend service that sends the email
+                console.log(`Sending email to ${email}:
+                    Dear ${name},
+                    Your booking is confirmed!
+                    Room Number: ${roomNumber}
+                    Floor Number: ${floorNumber}
+                    Check-in Date: ${checkInDate}
+                    Check-out Date: ${checkOutDate}
+                `);
+                // Example: Use an email service like SendGrid, Mailgun, or SMTP server
+            }
+        });
+    </script>
+</body>
+</html>

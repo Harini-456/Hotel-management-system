@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PVR Hotel Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+        .carousel-img-size {
+            height: 100vh;
+        }
+        .carousel-caption { 
+            bottom: 50%; 
+            transform: translateY(50%); 
+        }
+        .logo {
+            display: inline-block;
+            margin: 3px; 
+            height: 40px;
+            width: auto; 
+            border-radius: 50%; 
+        }
+
+      .overlay { 
+  color:#fff;
+  position:absolute;
+  z-index:12;
+  top:50%;
+  left:0;
+  width:100%;
+  text-align: center;
+}
+
+.container
+        {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section-title
+        {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .rooms
+        {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px , 1fr));
+            gap: 20px;
+        }
+
+        .room-item
+        {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .room-item:hover
+        {
+            transform: translate(-10px);
+        }
+
+        .room-img
+        {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .room-price
+        {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .room-price span
+        {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .room-title
+        {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .room-info
+        {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .primary-btn
+        {
+            display: inline block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .primary-btn:hover
+        {
+            background-color: #0056b3;
+        }
+
+.overlay h1
+{
+  font-family: Playfair Display;
+}
+
+.overlay h2 
+{
+  font-family: Play write France Tradition;
+}
+
+.div p a{
+  text-decoration: none"
+}
+
+@media  (max-width:600px)
+{
+    body
+    {
+        size:2rem;
+    }
+    
+    .room-item
+    {
+        size-adjust: 2rem;
+    }
+}
+
+footer {
+  width: 100vw;         /* 100% of viewport width */
+  margin-left: 0;
+  margin-right: 0;
+  background-color: #1e2125;
+  color: white;
+  padding: 50px 0;
+}
+
+footer p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+footer svg {
+  margin: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+footer svg:hover {
+  transform: scale(1.1);
+  color: #ffc107; /* highlight on hover */
+}
+
+/* Prevent the extra empty space */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+
+    </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid">
+        <img src="Preview (1).png" alt="logo" class="logo">
+      <a class="navbar-brand text-white" href="home 1.html">PVR Hotel Management</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+            <li class="nav-item">
+              <a class="nav-link active " aria-current="page" href="home 1.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link " href="rooms.html">Rooms</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link " href="booking.html">Booking</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link " href="contact.html">Contact Us</a>
+              </li>
+          </form>
+        </div>
+      </div>
+    </div>
+  </nav>
+    <div class="overlay"><h1>WELCOME TO OUR HOTEL<br><br><h2>Your Gateway To Luxury</h2></h1>
+    </div>
+    <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleInterval" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleInterval" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleInterval" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="2000">
+                <img src="g.jpg" class="d-block w-100 carousel-img-size">
+                
+            </div>
+            <div class="carousel-item" data-bs-interval="2000">
+                <img src="visualsofdana-T5pL6ciEn-I-unsplash.jpg" class="d-block w-100 carousel-img-size" alt="...">
+            </div>
+            <div class="carousel-item" data-bs-interval="2000">
+                <img src="hotel-room-1447201_1280.jpg" class="d-block w-100 carousel-img-size" alt="...">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <div class="container">
+      <h1 class="section-title">Our Rooms</h1>
+      <div class="rooms">
+          <div class="room-item">
+              <img src="1.jpg" alt="1" class="room-img">
+              <div class="room-info">
+                  <a href="rooms.html" class="primary-btn">View Rooms</a>
+              </div>
+          </div>
+
+          <div class="room-item">
+              <img src="pexels-thorsten-technoman-109353-338504.jpg" alt="2" class="room-img">
+              <div class="room-info">
+                  <a href="rooms.html" class="primary-btn">View Rooms</a>
+              </div>
+          </div>
+      </div>
+      <div class="rooms">
+      <div class="room-item">
+          <img src="p.jpg" alt="3" class="room-img">
+          <div class="room-info">
+              <a href="rooms.html" class="primary-btn">View Rooms</a>
+          </div>
+      </div>
+
+      <div class="room-item">
+          <img src="4.jpg" alt="4" class="room-img">
+          <div class="room-info">
+              <a href="rooms.html" class="primary-btn">View Rooms</a>
+          </div>
+      </div>
+      </div>
+      
+      <div class="rooms">
+      <div class="room-item">
+        <img src="p2.jpg" alt="5" class="room-img">
+        <div class="room-info">
+            <a href="rooms.html" class="primary-btn">View Rooms</a>
+        </div>
+    </div>
+
+    <div class="room-item">
+      <img src="p1.jpg" alt="5" class="room-img">
+      <div class="room-info">
+          <a href="rooms.html" class="primary-btn">View Rooms</a>
+      </div>
+  </div>
+    
+    </div>
+  
+
+  
+<footer class="bg-dark text-white pt-5 pb-4 w-100">
+  <div class="container-fluid text-center text-md-left">
+    <div class="row text-center text-md-left justify-content-center">
+      
+      <!-- Column 1 -->
+      <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-warning">PVR Hotels</h5>
+        <p>
+          Thank you for booking your stay at PVR Hotels.<br>
+          We look forward to welcoming you.<br>
+          Should you have any questions or special requests regarding your room or stay, 
+          please feel free to contact us directly.<br>
+          Safe travels and see you soon!
+        </p>
+
+        <!-- Social Icons -->
+        <div class="d-flex justify-content-center gap-3 mt-3">
+          <a href="#" class="text-white">
+            <i class="bi bi-youtube" style="font-size: 1.8rem;"></i>
+          </a>
+          <a href="#" class="text-white">
+            <i class="bi bi-twitter" style="font-size: 1.8rem;"></i>
+          </a>
+          <a href="#" class="text-white">
+            <i class="bi bi-instagram" style="font-size: 1.8rem;"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-warning">About Us</h5>
+        <p><a href="#" class="text-white text-decoration-none">About Us</a></p>
+        <p><a href="#" class="text-white text-decoration-none">Careers</a></p>
+        <p><a href="#" class="text-white text-decoration-none">Blog</a></p>
+        <p><a href="#" class="text-white text-decoration-none">Rooms</a></p>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Resources</h5>
+        <p><a href="#" class="text-white text-decoration-none">Our Work</a></p>
+        <p><a href="#" class="text-white text-decoration-none">Services</a></p>
+        <p><a href="#" class="text-white text-decoration-none">FAQ</a></p>
+      </div>
+
+      <!-- Column 4 -->
+      <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Contact Us</h5>
+        <p><a href="#" class="text-white text-decoration-none">About Us</a></p>
+        <p><a href="#" class="text-white text-decoration-none">Menu</a></p>
+        <p><a href="#" class="text-white text-decoration-none">Contact</a></p>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</html>

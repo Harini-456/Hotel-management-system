@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PVR Hotel Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+(function(){
+    emailjs.init({
+        publicKey: "1TH8-njfPK6Z1Afgg",
+    });
+})();
+</script>
+<script src="script.js"></script>
+    <style>
+        body {
+            padding-top: 56px;
+            background: url('a.jpg');
+        }
+        .logo {
+            display: inline-block;
+            margin: 3px; 
+            height: 40px;
+            width: auto; 
+            border-radius: 50%; 
+        }
+        .form {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            text-align: center;
+            justify-content: center;
+        }
+        .contact {
+            position: relative;
+            padding: 50px 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background-size: cover;
+            background-position: center;
+        }
+        .contact .content {
+            max-width: 800px;
+            text-align: center;
+        }
+        .contact .content h2 {
+            font-size: 36px;
+            font-weight: 500;
+            color: #fff;
+        }
+        .contact .content p {
+            font-weight: 300;
+            color: #fff;
+        }
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+        }
+        .container .contactInfo {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            margin: 0 2.5%;
+        }
+        .container .contactInfo .box {
+            position: relative;
+            padding: 20px 0;
+            display: flex;
+            align-items: start;
+            justify-content: start;
+        }
+        .container .contactInfo .box .icon {
+            min-width: 60px;
+            height: 60px;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 22px;
+        }
+        .container .contactInfo .box .text {
+            display: flex;
+            margin-left: 20px;
+            font-size: 16px;
+            color: #fff;
+            flex-direction: column;
+            font-weight: 300;
+        }
+        .container .contactInfo .box .text h3 {
+            font-weight: 500;
+            color: #00bcd4;
+        }
+        .contactForm {
+            width: 50%;
+            padding: 40px;
+            background: #fff;
+            margin: 0 2.5%;
+        }
+        .contactForm h2 {
+            font-size: 30px;
+            color: #333;
+            font-weight: 500;
+        }
+        .contactForm .inputBox {
+            position: relative;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .contactForm .inputBox input,
+        .contactForm .inputBox textarea {
+            width: 100%;
+            padding: 5px 0;
+            font-size: 16px;
+            margin: 10px 0px;
+            border: none;
+            border-bottom: 2px solid #333;
+            outline: none;
+            resize: none;
+        }
+        .contactForm .inputBox span {
+            position: absolute;
+            left: 0;
+            padding: 5px 0;
+            font-size: 16px;
+            margin: 10px 0px;
+            pointer-events: none;
+            transition: 0.5s;
+            color: #666;
+        }
+        .contactForm .inputBox input:focus~span,
+        .contactForm .inputBox input:valid~span,
+        .contactForm .inputBox textarea:focus~span,
+        .contactForm .inputBox textarea:valid~span {
+            color: #e91e63;
+            font-size: 12px;
+            transform: translateY(-20px);
+        }
+        .contactForm .inputBox input[type="submit"] {
+            width: 100px;
+            background: #00bcd4;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            font-size: 18px;
+        }
+        .div p a {
+            text-decoration: none;
+        }
+        @media (max-width: 600px) {
+            body {
+                font-size: 2rem;
+            }
+            .room-item {
+                font-size-adjust: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid">
+            <img src="Preview (1).png" alt="logo" class="logo">
+        <a class="navbar-brand text-white" href="home 1.html">PVR Hotel Management</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+            <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item">
+                <a class="nav-link active " aria-current="page" href="home 1.html">Home</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link " href="rooms.html">Rooms</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link " href="booking.html">Booking</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link " href="contact.html">Contact Us</a>
+                </li>
+            </ul>
+            </form>
+            </div>
+        </div>
+        </div>
+    </nav>
+
+    
+    <div class="form">
+        <form >
+            <section class="contact">
+                <div class="content">
+                    <h2>Contact Us</h2>
+                    <p>If you have any questions, feel free to reach out to us using the contact information below or by sending us a message</p>
+                </div>
+                <div class="container">
+                    <div class="contactInfo">
+                        <div class="box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+                                    <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6" />
+                                </svg>
+                            </div>
+                            <div class="text">
+                                <h3>Address</h3>
+                                <p>No 41 Sugar Camp road<br>1st colony, Minnesota<br>55060</p>
+                            </div>
+                        </div>
+                        <div class="box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-telephone-fill" viewBox="0 0 16 16">
+                                    <path d="M3.654 1.328a.678.678 0 0 1 .747-.113l2.457 2.457a.678.678 0 0 1-.07 1.012L5.299 5.714a.678.678 0 0 0-.21.646c.13.61.395 1.3.801 2.074.511.953 1.056 1.754 1.63 2.427.603.701 1.329 1.282 2.181 1.745.479.261 1.027.318 1.516.207a.678.678 0 0 0 .533-.471l.548-1.824a.678.678 0 0 1 .779-.46l2.453.502a.678.678 0 0 1 .536.652c0 1.745-1.036 3.223-2.285 4.004a4.012 4.012 0 0 1-4.13-.287c-1.516-1.063-3.304-2.852-5.1-5.648-1.74-2.688-2.928-5.376-3.161-7.063a4.01 4.01 0 0 1 1.152-3.743 4.012 4.012 0 0 1 1.51-.914c.193-.078.392-.139.594-.18zm0 1.036a2.912 2.912 0 0 0-.548.137 3.001 3.001 0 0 0-2.248 2.884c.223 1.486 1.363 3.86 2.978 6.364 1.662 2.567 3.36 4.281 4.707 5.186.78.515 1.709.721 2.638.548a3.001 3.001 0 0 0 1.915-1.71c.725-1.293.848-3.064.319-4.38l-.002-.005-.002-.006-2.454-.502-1.548 1.522a.678.678 0 0 1-.513.216.678.678 0 0 1-.338-.09l-.003-.001c-.564-.308-1.052-.613-1.46-.926-.823-.627-1.493-1.334-2.013-2.064a.678.678 0 0 1-.092-.34.678.678 0 0 1 .146-.361L5.702 5.72l-1.95-1.95zm1.364-.04L6.428 2.64 4.49 4.579l-.8-.799L4.5 1.325c.17-.17.452-.19.654-.04z" />
+                                </svg>
+                            </div>
+                            <div class="text">
+                                <h3>Phone</h3>
+                                <p>+44 7836 191 191</p>
+                            </div>
+                        </div>
+                        <div class="box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-envelope-fill" viewBox="0 0 16 16">
+                                    <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555zM0 4.697v7.104l5.803-3.552L0 4.697zm6.761 4.396L1.179 13.232A2 2 0 0 0 2 14h12a2 2 0 0 0 .822-.768l-5.582-4.139L8 10.586l-1.239-1.493zM16 4.697l-5.803 3.552L16 11.801V4.697z" />
+                                </svg>
+                            </div>
+                            <div class="text">
+                                <h3>Email</h3>
+                                <p>pvrhotel@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contactForm">
+                        <h2>Send Message</h2>
+                        <div class="inputBox">
+                            <label for="name"></label>
+                            <input type="text" name="name" required="required" id="name">
+                            <span>Name</span>
+                        </div>
+                        <div class="inputBox">
+                            <label for="email"></label>
+                            <input type="email" name="email" required="required" id="email">
+                            <span>Email</span>
+                        </div>
+                        <div class="inputBox">
+                            <label for="message"></label>
+                            <textarea name="message" required="required" id="message"></textarea>
+                            <span>Type your Message...</span>
+                        </div>
+                        <button type="button" onclick="sendMail()">
+                        submit
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </form>
+      </div>
+      
+
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container text-center text-md-left">
+        <div class="row text-center text-md-left">
+            <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+            <h5 class="text-uppercase mb-4 font-weight-bold text-warning">PVR Hotels</h5>
+            <p>Thank you for booking your stay at PVR Hotels.<br> We look forward to welcoming you.<br>Should you have any questions or special requests regarding your room or stay, 
+                please feel free to contact us directly.<br> Safe travels and see you soon!</p>
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="26" fill="currentColor" class="bi bi-youtube" viewBox="0 0 16 16">
+                <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/>
+                </svg>
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="26" fill="currentColor" class="bi bi-twitter" viewBox="0 0 16 16">
+                <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518 3.3 3.3 0 0 0 1.447-1.817 6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429 3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218 3.2 3.2 0 0 1-.865.115 3 3 0 0 1-.614-.057 3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15"/>
+                </svg>
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="26" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+                </svg>
+
+            </div>
+            <div class="col-md-2 col-lg-2 col-xl-3 mx-auto mt-3">
+            <h5 class="text-uppercase mb-4 font-weight-bold text-warning">About Us</h5>
+
+            <p>
+                <a href="#" class="text-white" >About Us</a>
+            </p>
+                <p>
+                <a href="#" class="text-white" >Careers</a>
+                </p>
+                
+                <p>
+                <a href="#" class="text-white" >Blog</a>
+                </p>
+            
+                <p>
+                <a href="#" class="text-white" >Rooms</a>
+                </p>
+            </div>
+
+            <div class="col-md-2 col-lg-2 col-xl-3 mx-auto mt-3">
+            <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Resources</h5>
+
+            <p>
+                <a href="#" class="text-white" >Our work</a>
+            </p>
+                <p>
+                <a href="#" class="text-white" >Services</a>
+                </p>
+                
+                <p>
+                <a href="#" class="text-white" >FAQ</a>
+                </p>
+            </div>
+
+            <div class="col-md-2 col-lg-2 col-xl-3 mx-auto mt-3">
+            <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Contact Us</h5>
+
+            <p>
+                <a href="#" class="text-white" >About Us </a>
+            </p>
+                <p>
+                <a href="#" class="text-white" >Menu</a>
+                </p>
+                
+                <p>
+                <a href="#" class="text-white" >Contact</a>
+                </p>
+            </div>
+        </div>
+        </div>
+    </footer>
+   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-9Pjlg8+jgqeCyp7RaRXRlv/VZP2DUNLg6t7qpEHHjN87GmFHHmHP3gN4bnu3w5G4" crossorigin="anonymous"></script>
+    
+</body>
+</html>

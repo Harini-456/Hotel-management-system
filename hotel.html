@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        /* Custom CSS */
+        body {
+            padding-top: 56px;
+        }
+
+        .carousel-item {
+            height: 100vh;
+            min-height: 300px;
+            background: no-repeat center center scroll;
+            background-size: cover;
+        }
+
+        .carousel-caption {
+            bottom: 50%;
+            transform: translateY(50%);
+        }
+
+        .carousel-caption h1 {
+            color: blueviolet;
+            text-shadow: 2px 2px 4px #000;
+            font-weight: bold;
+        }
+
+        .carousel-caption p {
+            color: black;
+            font-weight: bold;
+        }
+
+        .navbar {
+            z-index: 10;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: bold;
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+        }
+
+        .card-text {
+            font-size: 1rem;
+        }
+
+        footer {
+            background-color: #9a04a5;
+            padding: 1rem 0;
+            color: white;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        #booking form,
+        #contact form {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        #booking h2,
+        #contact h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        #booking .btn,
+        #contact .btn {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <a class="navbar-brand" href="#">PVR HOTEL Management</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+                <li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Carousel Slider -->
+    <div id="carouselExampleIndicators" class="carousel slide carousel-fade" data-ride="carousel" data-interval="2000">
+        <ol class="carousel-indicators">
+            <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+        </ol>
+        <div class="carousel-inner">
+            <div class="carousel-item active" style="background-image: url('hotel-6862159_1280.jpg');">
+                <div class="carousel-caption">
+                    <h1 class="display-4">Welcome to Our Hotel</h1>
+                    <p class="lead">Experience luxury and comfort at the best prices.</p>
+                    <a href="#booking" class="btn btn-primary btn-lg">Book Now</a>
+                </div>
+            </div>
+            <div class="carousel-item" style="background-image: url('hotel-1749602_640.jpg');">
+                <div class="carousel-caption">
+                    <h1 class="display-4">Welcome to Our Hotel</h1>
+                    <p class="lead">Experience luxury and comfort at the best prices.</p>
+                    <a href="#booking" class="btn btn-primary btn-lg">Book Now</a>
+                </div>
+            </div>
+            <div class="carousel-item" style="background-image: url('hotel-room-1447201_1280.jpg');">
+                <div class="carousel-caption">
+                    <h1 class="display-4">Welcome to Our Hotel</h1>
+                    <p class="lead">Experience luxury and comfort at the best prices.</p>
+                    <a href="#booking" class="btn btn-primary btn-lg">Book Now</a>
+                </div>
+            </div>
+        </div>
+        <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+        </a>
+    </div>
+
+    <!-- Rooms Section -->
+    <div id="rooms" class="container">
+        <h2 class="my-4 text-center">ROOMS AVAILABLE</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="download.jpeg" class="card-img-top" alt="Room 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Standard Room</h5>
+                        <p class="card-text">A cozy room with all the basic amenities for a comfortable stay (3-4
+                            PERSONS).</p>
+                        <a href="#booking" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="bed.jpeg" class="card-img-top" alt="Room 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Deluxe Room</h5>
+                        <p class="card-text">Enjoy a luxurious experience with a beautiful view and top-notch
+                            facilities.</p>
+                        <a href="#booking" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="suite.jpeg" class="card-img-top" alt="Room 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Suite</h5>
+                        <p class="card-text">Our spacious suite offers premium comfort and exclusivity (MORE THAN 6
+                            PERSONS).</p>
+                        <a href="#booking" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Form Section -->
+    <div id="booking" class="container my-4">
+        <h2 class="text-center">Booking Form</h2>
+        <form>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="inputName">Name</label>
+                    <input type="text" class="form-control" id="inputName" placeholder="Your Name">
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="inputEmail">Email</label>
+                    <input type="email" class="form-control" id="inputEmail" placeholder="Your Email">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputRoomType">Room Type</label>
+                <select id="inputRoomType" class="form-control">
+                    <option selected>Choose...</option>
+                    <option>Standard Room</option>
+                    <option>Deluxe Room</option>
+                    <option>Suite</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="inputCheckIn">Check-In Date</label>
+                <input type="date" class="form-control" id="inputCheckIn">
+            </div>
+            <div class="form-group">
+                <label for="inputCheckOut">Check-Out Date</label>
+                <input type="date" class="form-control" id="inputCheckOut">
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+
+    <!-- Contact Section -->
+    <div id="contact" class="container my-4">
+        <h2 class="text-center">Contact Us</h2>
+        <form>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="contactName">Name</label>
+                    <input type="text" class="form-control" id="contactName" placeholder="Your Name">
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="contactEmail">Email</label>
+                    <input type="email" class="form-control" id="contactEmail" placeholder="Your Email">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="contactMessage">Message</label>
+                <textarea class="form-control" id="contactMessage" rows="5" placeholder="Your Message"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <p>&copy; 2023 PVR Hotel Management. All rights reserved.</p>
+    </footer>
+
+    <!-- Bootstrap and jQuery Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>

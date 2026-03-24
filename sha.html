@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SHA-256 Hash Generator</title>
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+.container {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  width: 450px;
+  text-align: center;
+}
+h2 { margin-bottom: 20px; color: #222; font-weight: 600; }
+button {
+  width: 48%;
+  padding: 12px;
+  margin: 5px 1%;
+  border-radius: 10px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+button:hover { transform: scale(1.02); }
+button.active { background: #4CAF50; color: white; }
+.generate-btn { background: #2196F3; color: white; width: 100%; margin-top: 12px; }
+.generate-btn:hover { background: #0b7dda; }
+
+.input-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 15px;
+}
+
+input, textarea, #generateBtn, #output, h3 {
+  display: none; /* hide everything initially except mode buttons */
+  width: 100%;
+  max-width: 400px; /* keep inputs centered and not too wide */
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+textarea { resize: none; height: 80px; }
+.result {
+  margin-top: 15px;
+  padding: 12px;
+  background: #eef1f5;
+  border-radius: 10px;
+  font-family: monospace;
+  color: #222;
+  word-break: break-all;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>SHA-256 Hash Generator</h2>
+
+  <!-- Mode Selection -->
+  <div id="modeSelection">
+    <button id="textBtn" onclick="selectMode('text')">Text</button>
+    <button id="fileBtn" onclick="selectMode('file')">File</button>
+  </div>
+
+  <!-- Inputs section centered -->
+  <div class="input-section">
+    <textarea id="textInput" placeholder="Enter text here"></textarea>
+    <input type="file" id="fileInput">
+    <button id="generateBtn" class="generate-btn">Generate Hash</button>
+  </div>
+
+  <h3 id="resultTitle">Result:</h3>
+  <div id="output" class="result"></div>
+</div>
+
+<script>
+let currentMode = null;
+
+// Show input and button after selecting mode
+function selectMode(mode) {
+  currentMode = mode;
+
+  // Highlight active mode
+  document.getElementById('textBtn').classList.toggle('active', mode === 'text');
+  document.getElementById('fileBtn').classList.toggle('active', mode === 'file');
+
+  // Show only the relevant input and generate button
+  document.getElementById('textInput').style.display = mode === 'text' ? 'block' : 'none';
+  document.getElementById('fileInput').style.display = mode === 'file' ? 'block' : 'none';
+  document.getElementById('generateBtn').style.display = 'block';
+
+  // Hide previous result
+  document.getElementById('output').style.display = 'none';
+  document.getElementById('resultTitle').style.display = 'none';
+}
+
+// Convert ArrayBuffer to hex string
+function bufferToHex(buffer) {
+  return Array.from(new Uint8Array(buffer))
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+// Generate SHA-256 hash
+async function generateHash() {
+  let data;
+
+  if (currentMode === 'text') {
+    const text = document.getElementById('textInput').value;
+    if (!text) return alert('Please enter some text.');
+    data = new TextEncoder().encode(text);
+  } else if (currentMode === 'file') {
+    const file = document.getElementById('fileInput').files[0];
+    if (!file) return alert('Please select a file.');
+    data = await file.arrayBuffer();
+  }
+
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashHex = bufferToHex(hashBuffer);
+
+  // Show result
+  const outputDiv = document.getElementById('output');
+  const resultTitle = document.getElementById('resultTitle');
+  outputDiv.innerText = hashHex;
+  outputDiv.style.display = 'block';
+  resultTitle.style.display = 'block';
+}
+
+// Attach generate button click
+document.getElementById('generateBtn').addEventListener('click', generateHash);
+</script>
+</body>
+</html>
